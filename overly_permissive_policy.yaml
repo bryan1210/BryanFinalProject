@@ -1,0 +1,22 @@
+flows:
+#default deny
+  - default deny 
+#Historian > Historian mirror
+  - 10.0.3.2 > 10.0.4.2 | 4840
+# DMZ IO Server > OT DMZ Server
+  - 10.0.4.3 > 10.0.3.3 | 4840
+#OT DC > patch server
+  - 10.0.3.1 > 10.0.4.1 | 443
+  - 10.0.3.1 > 10.0.4.1 | 80
+#OT Workstations > Patch 
+  - 10.0.2.2 > 10.0.4.1 | 443
+#IO_serv -> PLC 1
+  - 10.0.4.3 > 10.0.0.1 | 502
+#IO_serv -> PLC 2
+  - 10.0.4.3 > 10.0.1.1 | 502
+#Eng Workstations > Patch
+  - 10.0.5.1 > 10.0.4.1 | 22
+  - 10.0.5.1 > 10.0.4.1 | 23
+#Hist MIrror > database
+  - 10.0.4.2 > 10.0.6.3 | 443
+ 
